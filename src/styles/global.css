@@ -1,0 +1,30 @@
+:root {
+  --paper: #fff8e9;
+  --ink: #3b2a2a;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+main {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 4rem 1.5rem;
+}
