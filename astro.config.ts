@@ -4,10 +4,6 @@ import { loadEnv } from 'vite';
 
 const { SITE_URL } = loadEnv(process.env['NODE_ENV'] ?? 'production', process.cwd(), '');
 
-if (process.env['WORKERS_CI'] && !SITE_URL) {
-  throw new Error('Set the SITE_URL build variable in Cloudflare Workers Builds.');
-}
-
 export default defineConfig({
   site: SITE_URL || 'http://localhost:4321',
   integrations: [sitemap()],

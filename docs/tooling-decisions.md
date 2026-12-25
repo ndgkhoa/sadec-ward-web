@@ -16,8 +16,7 @@ Checked on 2026-12-25 against official docs and 93 open-source Astro sites confi
 | Git hooks       | Lefthook, commitlint         | 4, 2         | Husky (5)                                    | One config file, no lint-staged                                                           |
 | Unused code     | Knip                         | 5            | not compared                                 | Light                                                                                     |
 | Releases        | release-please               | 1            | semantic-release (3), Changesets, release-it | Merging its pull request releases; no package to install                                  |
-| Deploy          | `cf`, Workers Builds         | 3, unknown   | Wrangler (74), GitHub Actions (21)           | Cloudflare and Astro docs now lead with `cf`; Workers Builds gives branch previews        |
-| Deploy          | Wrangler, Workers Builds     | 74, unknown  | `cf` (3), GitHub Actions (21)                | Automatic deploys and branch previews                                                     |
+| Deploy          | `cf`, GitHub Actions         | 3, 21        | Wrangler (74), Workers Builds (unknown)      | Cloudflare and Astro docs now lead with `cf`; the deploy job waits for every check        |
 
 ## Usage notes
 
@@ -26,8 +25,7 @@ Checked on 2026-12-25 against official docs and 93 open-source Astro sites confi
 - CSP blocks inline `style` attributes. Use classes or SVG attributes.
 - Declare `animation-timeline` after the `animation` shorthand, inside `@supports`, and switch it off for `prefers-reduced-motion`.
 - `pnpm run e2e` builds first and uses port 4329, so it never tests an old build or a running dev server.
-- The build fails on Cloudflare when `SITE_URL` is missing, because canonical links would point to localhost.
 - `ASTRO_PREVIEW_BACKGROUND=0` in the Playwright config keeps `astro preview` in the foreground when an AI agent runs the tests.
 - `vite` is a direct dependency because `astro.config.ts` uses `loadEnv` to read `SITE_URL` from `.env`.
 - `cf` reached 1.0 in December 2026, so few projects use it yet. `cf deploy <directory>` uploads the finished Astro build.
-- `devEngines.runtime` makes pnpm run every script on Node.js 26, whatever version the shell uses. Keep it in step with `.nvmrc`, which Cloudflare reads, and with the `runtime` input in `ci.yml`.
+- `devEngines.runtime` makes pnpm run every script on Node.js 26, whatever version the shell uses. Keep it in step with `.nvmrc` and with the `runtime` input in `ci.yml`.

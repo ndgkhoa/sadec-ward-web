@@ -89,7 +89,7 @@ tests/e2e/          home, 404, accessibility, metadata, content security policy
 ## Documentation
 
 - **[Tooling Decisions](docs/tooling-decisions.md)**: why each tool was chosen, and what it was compared with
-- **[Deployment Guide](docs/deployment-guide.md)**: Cloudflare Workers Builds, previews, releases, rollback
+- **[Deployment Guide](docs/deployment-guide.md)**: GitHub Actions to Cloudflare, previews, releases, rollback
 - **[Commit Conventions](docs/commit-conventions.md)**: types, scopes and how they set the version
 
 ---

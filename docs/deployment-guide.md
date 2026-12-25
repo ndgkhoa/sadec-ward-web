@@ -1,31 +1,34 @@
 # Deployment guide
 
-The site is static and runs on Cloudflare Workers Static Assets. Cloudflare Workers Builds deploys it from GitHub with the `cf` CLI.
+The site is static and runs on Cloudflare Workers Static Assets as the Worker `sadec-ward`. The `deploy` job in `ci.yml` publishes every push to `main` with the `cf` CLI, after all checks pass.
 
 ## First setup
 
-1. In the Cloudflare dashboard open **Compute > Workers & Pages > Create application**, then import the GitHub repository.
-2. Keep the Worker name `sadec-ward`, the same as in `cloudflare.config.ts`.
-3. Set the commands:
+1. In the Cloudflare dashboard open **Account API tokens > Create Token** and use the **Edit Cloudflare Workers** template. Limit it to this account.
+2. In the GitHub repository open **Settings > Secrets and variables > Actions** and add two secrets:
 
-   | Setting           | Value                     |
-   | ----------------- | ------------------------- |
-   | Production branch | `main`                    |
-   | Build command     | `pnpm run build`          |
-   | Deploy command    | `pnpm run deploy`         |
-   | Preview command   | `pnpm run deploy:preview` |
+   | Secret                  | Value                            |
+   | ----------------------- | -------------------------------- |
+   | `CLOUDFLARE_API_TOKEN`  | The token from step 1            |
+   | `CLOUDFLARE_ACCOUNT_ID` | The ID of the Cloudflare account |
 
-4. Add the build variable `SITE_URL` with the public address. `PUBLIC_CF_WEB_ANALYTICS_TOKEN` is optional.
-5. In GitHub, protect `main` and require both CI jobs. Workers Builds does not wait for GitHub Actions, so this is what stops a failing change from going live.
+3. On the **Variables** tab add `SITE_URL` with the public address. `PUBLIC_CF_WEB_ANALYTICS_TOKEN` is optional and turns on Cloudflare Web Analytics.
+4. Protect `main` and require both check jobs, so nothing is merged with a failing check.
 
-Cloudflare reads the pnpm version from `packageManager` and the Node.js version from `.nvmrc`.
+The deploy job fails until both secrets and `SITE_URL` exist. The published site stays as it was.
 
-## Check before a deploy
+Do not also connect the repository in Cloudflare Workers Builds, or every push deploys twice. When the site gets its own domain, change the `SITE_URL` variable.
+
+## Deploy from a computer
 
 ```bash
-pnpm run build
+pnpm exec cf auth login
+SITE_URL=https://sadec-ward.<subdomain>.workers.dev pnpm run build
 pnpm run deploy --dry-run
+pnpm run deploy
 ```
+
+Without `SITE_URL`, canonical links and the sitemap point to localhost. `pnpm run deploy:preview` publishes to a preview address instead.
 
 ## Releases
 
