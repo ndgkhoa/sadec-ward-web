@@ -1,0 +1,19 @@
+pre-commit:
+  jobs:
+    - name: biome
+      glob: "*.{ts,astro,js,mjs,json,jsonc,css}"
+      run: pnpm exec biome check --write --error-on-warnings --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: pnpm run typecheck
+    - name: unit
+      run: pnpm run test

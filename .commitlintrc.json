@@ -1,0 +1,25 @@
+{
+  "extends": ["@commitlint/config-conventional"],
+  "rules": {
+    "scope-enum": [
+      2,
+      "always",
+      [
+        "journey",
+        "village",
+        "noodles",
+        "market",
+        "house",
+        "temple",
+        "park",
+        "greeting",
+        "ui",
+        "content",
+        "seo",
+        "a11y",
+        "deps",
+        "release"
+      ]
+    ]
+  }
+}
