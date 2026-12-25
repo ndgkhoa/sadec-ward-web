@@ -22,8 +22,8 @@ test('uses the display font with Vietnamese glyphs', async ({ page }) => {
   const heading = page.getByRole('heading', { level: 1 });
   await expect(heading).toHaveCSS('font-family', /Phudu/);
   const loaded = await heading.evaluate(async (element) => {
-    const { fontFamily } = getComputedStyle(element);
-    const faces = await document.fonts.load(`700 1em ${fontFamily}`, 'ậ');
+    const [webFont = ''] = getComputedStyle(element).fontFamily.split(',');
+    const faces = await document.fonts.load(`700 1em ${webFont}`, 'ậ');
     return faces.length;
   });
   expect(loaded).toBeGreaterThan(0);
